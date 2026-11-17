@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "services": {
+    "app-atlas-web": {
+      "framework": "nextjs",
+      "root": "openplaces-atlas-web",
+      "buildCommand": "cd .. && npx turbo run build --filter=./openplaces-atlas-web"
+    },
+
+    "app-docs": {
+      "framework": "nextjs",
+      "root": "openplaces-docs",
+      "buildCommand": "cd .. && npx turbo run build --filter=./openplaces-docs"
+    }
+  },
+
+  "routes": [
+    {
+      "src": "^(.*)$",
+      "has": [{ "type": "host", "value": "docs.openplaces.danielbacsur.dev" }],
+      "destination": { "type": "service", "service": "app-docs" }
+    },
+
+    {
+      "src": "^(.*)$",
+      "destination": { "type": "service", "service": "app-atlas-web" }
+    }
+  ]
+}
